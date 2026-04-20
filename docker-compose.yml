@@ -1,0 +1,46 @@
+services:
+  database:
+    image: postgres:18.3-alpine
+    container_name: metu-database
+    environment:
+      POSTGRES_USER: metuadmin
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: metudb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  prisma-studio:
+    build: ./server
+    container_name: metu-prisma-studio
+    command: npx prisma studio
+    ports:
+      - "5555:5555"
+    volumes:
+      - ./server:/app
+      - ./prisma:/app/prisma
+    depends_on:
+      - database
+    env_file:
+      - ./server/.env
+
+  server:
+    build: ./server
+    container_name: metu-server
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./server:/app
+    depends_on:
+      - database
+
+  client:
+    build: ./client
+    container_name: metu-client
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+volumes:
+  postgres_data:

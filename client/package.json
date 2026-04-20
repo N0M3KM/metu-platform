@@ -1,0 +1,41 @@
+{
+  "name": "client",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@metu/server": "*",
+    "@iconify/react": "^6.0.2",
+    "@prisma/client": "^7.7.0",
+    "@supabase/supabase-js": "^2.103.3",
+    "@tailwindcss/postcss": "^4.2.2",
+    "@tanstack/react-query": "^5.99.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "better-auth": "^1.6.5",
+    "framer-motion": "^12.38.0",
+    "jose": "^6.2.2",
+    "next": "^16.2.4",
+    "react": "latest",
+    "react-dom": "latest",
+    "react-easy-crop": "^5.5.7"
+  },
+  "devDependencies": {
+    "@iconify-json/mdi": "^1.2.3",
+    "@iconify/json": "^2.2.462",
+    "@iconify/tailwind": "^1.2.0",
+    "@types/node": "25.6.0",
+    "autoprefixer": "^10.5.0",
+    "postcss": "^8.5.9",
+    "tailwindcss": "^4.2.2",
+    "typescript": "6.0.2"
+  }
+}

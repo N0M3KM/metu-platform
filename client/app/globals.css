@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@theme {
+  /* Custom Colors */
+  --color-primary:#FFCC00;
+  --color-primary-dim: #ecb200;
+  --color-discount-label: #FF2C2C;
+  --color-on-primary-fixed: #3d2b00;
+  --color-surface: #0e0e0e;
+  --color-surface-container: #1a1919;
+  --color-surface-container-high: #201f1f;
+  --color-surface-container-highest: #262626;
+  --color-on-surface-variant: #adaaaa;
+  --color-outline: #767575;
+  --color-outline-variant: #484847;
+
+  --color-metu-bg: #2C2C2C;
+  --color-metu-yellow: #FFCC00;
+  --color-metu-gold-dark: #B26800;
+
+  --background-image-gradient-dark-golden: linear-gradient(180deg, #0E0E0E 0%, #2D2400 100%);
+
+  --font-gotham: "Gotham", sans-serif;
+  --font-prompt: "Prompt", sans-serif;
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  --font-body: "Manrope", ui-sans-serif, system-ui;
+  
+  /* Modern v4 Spacing/Radius (Optional overrides) */
+  --radius-xl: 0.75rem;
+}
+
+/* Base styles for the dark theme feel */
+@layer base {
+  body {
+    @apply bg-surface text-white font-body antialiased;
+  }
+}
+@layer utilities {
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1); /* Makes the calendar icon white for dark mode */
+      cursor: pointer;
+  }
+
+  .vibrant-mesh {
+    background-color: #ffd16c;
+    background-image: 
+        radial-gradient(at 0% 0%, #0e0e0e 0, transparent 50%), 
+        radial-gradient(at 50% 0%, #fdc003 0, transparent 50%), 
+        radial-gradient(at 100% 0%, #0e0e0e 0, transparent 50%), 
+        radial-gradient(at 0% 100%, #fdc003 0, transparent 50%), 
+        radial-gradient(at 100% 100%, #0e0e0e 0, transparent 50%);
+  }
+  
+  .glass-morphism {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+  }
+  .button-gradient {
+    background: linear-gradient(180deg, #FFCC00 0%, #B26800 100%);
+  }
+
+  .stars-sm {
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    box-shadow: 10vw 20vh #fff, 30vw 40vh #fff, 50vw 10vh #fff, 70vw 80vh #fff, 90vw 30vh #fff, 15vw 65vh #fff, 85vw 15vh #fff, 40vw 90vh #fff; /* Add more coordinates as needed */
+  }
+
+  .stars-md {
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow: 20vw 30vh #fff, 60vw 50vh #fff, 80vw 20vh #fff, 10vw 70vh #fff, 45vw 15vh #fff;
+  }
+
+  .stars-high-density {
+    width: 1px;
+    height: 1px;
+    background: transparent;
+    /* We use many box-shadows to simulate density */
+    box-shadow: 
+      12vw 15vh #fff, 25vw 85vh #fff, 35vw 45vh #fff, 48vw 12vh #fff, 
+      62vw 78vh #fff, 88vw 32vh #fff, 95vw 65vh #fff, 5vw 25vh #fff,
+      18vw 55vh #fff, 28vw 10vh #fff, 42vw 95vh #fff, 55vw 40vh #fff,
+      68vw 22vh #fff, 75vw 88vh #fff, 82vw 15vh #fff, 91vw 48vh #fff,
+      /* Add a second 'page' of stars offset slightly */
+      15vw 35vh #fff, 38vw 65vh #fff, 52vw 28vh #fff, 72vw 55vh #fff, 
+      85vw 92vh #fff, 22vw 12vh #fff, 44vw 82vh #fff, 65vw 10vh #fff;
+  }
+
+  /* Faster, shimmering animation for high density */
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.2); }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 4s infinite ease-in-out;
+  }
+
+  .animate-twinkle {
+    animation: twinkle 8s ease-in-out infinite;
+  }
+
+  .animate-twinkle-delayed {
+    animation: twinkle 12s ease-in-out infinite 2s;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@metu/prisma",
+  "version": "1.0.0",
+  "types": "./.prisma/client/index.d.ts", 
+  "main": "./.prisma/client/index.js",
+  "dependencies": {
+    "@prisma/client": "^latest"
+  }
+}
